@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Web Development Interview Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.10) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.07) 0px, transparent 48%);
+      background-attachment: fixed;
+    }
+    .dark body {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.16) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 48%);
+    }
+    .fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; background-image: none !important; }
+      .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Header -->
+  <header class="no-print sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-indigo-500/20 shrink-0">AI</div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">AI in Web Dev Interview Studio</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">10 Skill-Tailored Questions • Voice • Audio • Scorecard</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Candidate Badge (clickable to edit profile) -->
+        <button id="headerCandidateBadge" type="button" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-all max-w-[190px]">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="headerCandidateName" class="truncate">Candidate</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== WELCOME / SETUP SCREEN ==================== -->
+    <section id="welcomeScreen" class="max-w-3xl mx-auto fade-in">
+      <div class="glass-card bg-white/90 dark:bg-slate-900/90 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-xl shadow-slate-200/50 dark:shadow-slate-950/60 p-6 sm:p-8 space-y-6">
+        <div class="space-y-2.5 text-center">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/70 dark:to-purple-950/70 border border-indigo-200/70 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-xs font-semibold shadow-xs">
+            Interactive Technical Interview Simulator
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 dark:from-white dark:via-indigo-200 dark:to-purple-200 bg-clip-text text-transparent">AI in Web Development</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+            Complete 10 realistic, scenario-based interview questions tailored to your selected technical skills and AI tools.
+          </p>
+        </div>
+
+        <!-- Candidate Details Form -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Candidate Details</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <input id="candName" type="text" placeholder="Full Name" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="candRole" type="text" placeholder="Target Role" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="candEmail" type="email" placeholder="Email Address" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="candYears" type="number" min="0" placeholder="Years of Experience" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="candLocation" type="text" placeholder="Location" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="candPortfolio" type="url" placeholder="Portfolio / GitHub / LinkedIn URL" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Technical Skills & AI Tools -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Technical Skills & AI Tools</h3>
+            <span class="text-[11px] text-slate-400">Questions adapt to your selection</span>
+          </div>
+          <div id="skillsContainer" class="flex flex-wrap gap-2"></div>
+          <div class="flex gap-2">
+            <input id="customSkillInput" type="text" placeholder="Add a custom skill or tool..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="addCustomSkillBtn" type="button" class="px-4 py-2 rounded-xl border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-xs font-semibold transition-all">
+              + Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Session Settings -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <label for="difficultySelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Difficulty Level</label>
+            <select id="difficultySelect" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold">
+              <option value="Junior">Junior</option>
+              <option value="Mid-Level" selected>Mid-Level</option>
+              <option value="Senior">Senior</option>
+            </select>
+          </div>
+          <label class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">2-Min Countdown / Question</span>
+            <input id="questionTimerSelect" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+          </label>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button id="startBtn" type="button" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 transition-all">
+            Start Interview Session →
+          </button>
+          <button id="resumeBtn" type="button" class="hidden py-3 px-5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 text-sm font-bold transition-all">
+            Resume Saved Session
+          </button>
+        </div>
+
+        <p class="text-xs text-center text-slate-500 dark:text-slate-400">
+          Your answers and profile auto-save locally in your browser.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== INTERVIEW SCREEN ==================== -->
+    <section id="interviewScreen" class="hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Sidebar Navigator -->
+        <aside class="lg:col-span-3 glass-card bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-200/40 dark:shadow-slate-950/50 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Questions</span>
+            <span id="timerDisplay" class="font-mono text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">00:00</span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 transition-all duration-300" style="width: 10%"></div>
+          </div>
+          <p id="progressLabel" class="text-[11px] text-slate-500">0 of 10 answered</p>
+
+          <div id="questionNavigator" class="grid grid-cols-5 lg:grid-cols-2 gap-2"></div>
+
+          <button id="sidebarEditProfileBtn" type="button" class="w-full py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-all">
+            Edit Candidate Profile
+          </button>
+          <button id="finishBtnSidebar" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition-all">
+            Finish & Review
+          </button>
+        </aside>
+
+        <!-- Question Card -->
+        <div class="lg:col-span-9 glass-card bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-200/40 dark:shadow-slate-950/50 p-5 sm:p-7 space-y-5">
+          <!-- Meta & Read Aloud -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qNumberBadge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">Q1 / 10</span>
+              <span id="qCategoryBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">Category</span>
+              <span id="qCountdownBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 font-mono text-xs font-bold">02:00</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="readQuestionBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">
+                Read Question
+              </button>
+              <button id="stopSpeechBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg border border-rose-300 text-rose-600 text-xs font-semibold">
+                Stop
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Prompt -->
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold leading-snug"></h2>
+
+          <!-- Voice Assistant Bar -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="voiceAnswerBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-all">
+                  <span id="voiceDot" class="w-2 h-2 rounded-full bg-white"></span>
+                  <span id="voiceBtnLabel">Voice Answer</span>
+                </button>
+                <select id="voiceLangSelect" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                  <option value="en-US">English (US)</option>
+                  <option value="en-GB">English (UK)</option>
+                  <option value="en-IN">English (India)</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-1.5 text-[11px] text-slate-500">
+                <input id="autoReadToggle" type="checkbox" class="rounded text-indigo-600" />
+                Auto-read question
+              </label>
+            </div>
+            <p id="interimTranscript" class="hidden text-xs italic text-indigo-600 dark:text-indigo-400"></p>
+            <p id="voiceErrorBanner" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-xs text-rose-700 dark:text-rose-300"></p>
+          </div>
+
+          <!-- Answer Textarea -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <label for="answerTextarea" class="font-semibold">Your Answer</label>
+              <span id="wordCountLabel">0 words</span>
+            </div>
+            <textarea
+              id="answerTextarea"
+              rows="6"
+              placeholder="Type your answer or click Voice Answer to dictate..."
+              class="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Audio Recording & Playback -->
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="recordAudioBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-semibold hover:opacity-90">
+                <span id="recordDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span id="recordAudioBtnText">Record Audio</span>
+              </button>
+              <span id="recordStatusText" class="text-slate-500">Record tone & pacing for playback</span>
+            </div>
+            <audio id="audioPlayback" controls class="hidden h-8 max-w-full sm:max-w-[240px]"></audio>
+          </div>
+
+          <!-- Optional Code Snippet Box + Sandbox -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <button id="toggleCodeBoxBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  + Add Optional Code Snippet
+                </button>
+                <button id="runCodePreviewBtn" type="button" class="hidden text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  Run / Preview HTML
+                </button>
+              </div>
+              <span class="text-[10px] text-slate-400 hidden sm:inline">Alt+N Next • Alt+P Prev • Alt+H Hint • Alt+V Voice</span>
+            </div>
+            <div id="codeBoxWrapper" class="hidden space-y-2">
+              <textarea
+                id="codeSnippetTextarea"
+                rows="4"
+                placeholder="// Optional: write a short HTML/CSS/JS, React, or TypeScript snippet..."
+                class="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
+              ></textarea>
+              <iframe id="codePreviewFrame" sandbox="allow-scripts" class="hidden w-full h-44 rounded-xl border border-slate-300 dark:border-slate-700 bg-white"></iframe>
+            </div>
+          </div>
+
+          <!-- Helpers (hidden in realistic interview mode) -->
+          <div id="practiceHelpers" class="hidden space-y-2">
+            <div class="flex flex-wrap gap-2">
+              <button id="toggleHintBtn" type="button" class="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 text-xs font-semibold hover:bg-amber-50 dark:hover:bg-amber-950/30">
+                Show Hint
+              </button>
+              <button id="toggleSampleBtn" type="button" class="px-3 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-950/30">
+                Show Sample Answer
+              </button>
+              <button id="toggleFollowUpBtn" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-950/30">
+                Follow-Up Question
+              </button>
+            </div>
+            <div id="hintBox" class="hidden p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs leading-relaxed"></div>
+            <div id="sampleBox" class="hidden p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs leading-relaxed space-y-2">
+              <p id="sampleText"></p>
+              <button id="readSampleBtn" type="button" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">Read Sample Answer Aloud</button>
+            </div>
+            <div id="followUpBox" class="hidden p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs leading-relaxed"></div>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+            <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold disabled:opacity-40">
+              ← Previous
+            </button>
+            <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REVIEW / RESULTS SCREEN ==================== -->
+    <section id="reviewScreen" class="hidden space-y-6 fade-in">
+      <!-- Summary Header Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 print-card space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Interview Review & Scorecard</h2>
+            <p id="reviewCandidateSummary" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button id="toggleScorecardBtn" type="button" class="px-3.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-semibold">
+              One-Page Scorecard
+            </button>
+            <button id="copyTranscriptBtn" type="button" class="px-3.5 py-2 rounded-xl border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-xs font-semibold">
+              Copy Transcript
+            </button>
+            <button id="exportTxtBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">Export .TXT</button>
+            <button id="exportJsonBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">Export .JSON</button>
+            <button id="printBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Print / PDF</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <p class="text-[11px] text-slate-500">Answered</p>
+            <p id="statAnswered" class="text-lg font-extrabold">0/10</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <p class="text-[11px] text-slate-500">Total Words</p>
+            <p id="statWords" class="text-lg font-extrabold">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <p class="text-[11px] text-slate-500">Keyword Coverage</p>
+            <p id="statCoverage" class="text-lg font-extrabold text-emerald-600">0%</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <p class="text-[11px] text-slate-500">Elapsed Time</p>
+            <p id="statTime" class="text-lg font-extrabold font-mono">00:00</p>
+          </div>
+        </div>
+
+        <!-- Interviewer Notes -->
+        <div class="pt-2">
+          <label for="interviewerNotesInput" class="block text-xs font-bold mb-1">Interviewer / Mentor Notes</label>
+          <textarea id="interviewerNotesInput" rows="2" placeholder="Add feedback, next steps, or hiring recommendation..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-2 pt-1">
+          <button id="backToInterviewBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">← Back to Questions</button>
+          <button id="restartBtn" type="button" class="px-4 py-2 rounded-xl border border-rose-300 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold">Start New Interview</button>
+        </div>
+      </div>
+
+      <!-- Review Question List -->
+      <div id="reviewList" class="space-y-4"></div>
+
+      <!-- Past Attempts History & SVG Progress Chart -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 print-card">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold">Past Attempts History & Progress Chart</h3>
+          <button id="clearHistoryBtn" type="button" class="no-print text-xs font-semibold text-rose-600 hover:underline">Clear History</button>
+        </div>
+        <div id="historyChartContainer" class="mb-4"></div>
+        <div id="historyList" class="space-y-2 text-xs text-slate-600 dark:text-slate-400"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Candidate Profile Edit Modal -->
+  <div id="profileModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl w-full max-w-lg p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Edit Candidate Profile</h3>
+        <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <input id="modalCandName" type="text" placeholder="Full Name" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+        <input id="modalCandRole" type="text" placeholder="Target Role" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+        <input id="modalCandEmail" type="email" placeholder="Email" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+        <input id="modalCandYears" type="number" placeholder="Years of Experience" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+        <input id="modalCandLocation" type="text" placeholder="Location" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 sm:col-span-2" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelProfileModalBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+        <button id="saveProfileModalBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'ai_webdev_interview_state_v2';
+    const HISTORY_KEY = 'ai_webdev_interview_history_v2';
+
+    const DEFAULT_SKILLS = [
+      'ChatGPT / Gemini / Claude', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS',
+      'Node.js', 'REST / GraphQL', 'Gemini / OpenAI API', 'RAG & Vector DB',
+      'GitHub Copilot / Cursor', 'Testing (Jest/Playwright)'
+    ];
+
+    const SKILL_QUESTIONS = {
+      'ChatGPT / Gemini / Claude': {
+        category: 'AI-Assisted Web Building',
+        question: 'Walk me through your step-by-step process for building a complete, responsive web page using ChatGPT, Google Gemini, or Claude—from initial prompt to a clean, deployed page.',
+        hint: 'Mention structuring prompts (layout, tech stack, responsiveness), iterating on sections, reviewing generated code, and testing accessibility/mobile views.',
+        sample: 'I start with a clear spec defining the target audience, sections, color palette, and stack (e.g., single-file HTML + Tailwind CSS). I ask ChatGPT, Gemini, or Claude to build the layout first, then iterate section by section for interactivity, responsiveness, and accessibility. Finally, I manually review the code, test across viewports, and clean up any unused styles or scripts before deploying.'
+      },
+      'React': {
+        category: 'React & AI UI',
+        question: 'When building an AI chat interface in React that streams tokens rapidly, how do you prevent unnecessary re-renders and keep scrolling smooth?',
+        hint: 'Think about debouncing/throttling updates, memoizing completed messages, and auto-scroll handling.',
+        sample: 'I isolate the actively streaming message in its own component, memoize prior messages with React.memo, batch incoming token chunks with requestAnimationFrame, and only auto-scroll if the user is already near the bottom.'
+      },
+      'Next.js': {
+        category: 'Next.js & Streaming',
+        question: 'How would you architect a Next.js App Router endpoint to securely stream LLM responses to the browser without exposing API keys?',
+        hint: 'Mention Route Handlers, ReadableStream, Server Actions vs API routes, and env vars.',
+        sample: 'I use a server-side Route Handler with a ReadableStream returning text/event-stream, keep provider API keys strictly in server environment variables, validate inputs, and apply rate limiting before calling the LLM.'
+      },
+      'TypeScript': {
+        category: 'TypeScript & Structured Output',
+        question: 'AI models can return malformed JSON. How do you use TypeScript and runtime validation to safely consume LLM outputs in production?',
+        hint: 'Combine structured JSON schema prompting with runtime validators like Zod.',
+        sample: 'TypeScript types vanish at runtime, so I request structured JSON output from the model and validate the parsed payload with Zod before using it, falling back gracefully on validation errors.'
+      },
+      'Tailwind CSS': {
+        category: 'AI-Assisted Styling',
+        question: 'When using AI tools to generate Tailwind CSS layouts, what common mistakes do you check for before merging?',
+        hint: 'Responsive breakpoints, dark mode contrast, duplicated utility chains, and accessibility.',
+        sample: 'I verify mobile-first breakpoints, keyboard focus states, color contrast in both light and dark modes, and extract repeated patterns into clean reusable components.'
+      },
+      'Node.js': {
+        category: 'Backend & Reliability',
+        question: 'How do you handle rate limits, timeouts, and transient failures when calling AI APIs from a Node.js backend?',
+        hint: 'Exponential backoff, jitter, AbortController timeouts, and job queues.',
+        sample: 'I wrap calls with AbortController timeouts, implement exponential backoff with jitter on 429/5xx errors, cache identical deterministic prompts, and offload long tasks to a background queue.'
+      },
+      'REST / GraphQL': {
+        category: 'API Design',
+        question: 'How do you design API contracts so a frontend can gracefully handle slow or streaming AI endpoints?',
+        hint: 'Consider SSE/streaming, optimistic UI, status polling, and clear error shapes.',
+        sample: 'I use SSE for progressive text responses, return typed error codes for quota/safety blocks, and expose explicit status states for asynchronous jobs.'
+      },
+      'Gemini / OpenAI API': {
+        category: 'LLM Integration',
+        question: 'Walk me through how you separate system instructions from user prompts and defend against prompt injection in a web app.',
+        hint: 'Role separation, input sanitization, output validation, and least-privilege tool calls.',
+        sample: 'I keep immutable instructions in the system role, clearly delimit untrusted user input, never trust raw LLM output for HTML or SQL, and validate every tool/function call argument on the server.'
+      },
+      'RAG & Vector DB': {
+        category: 'RAG Architecture',
+        question: 'A user reports your AI web assistant hallucinates outdated docs. How would you diagnose and fix it using RAG?',
+        hint: 'Chunking strategy, metadata filtering, citation links, and freshness re-indexing.',
+        sample: 'I inspect retrieved chunks first to check recall, improve chunk overlap and metadata filters, add a re-indexing pipeline on doc updates, and instruct the model to cite sources or say it does not know.'
+      },
+      'GitHub Copilot / Cursor': {
+        category: 'AI-Assisted Workflow',
+        question: 'Tell me about a time an AI coding assistant suggested code that looked right but had a subtle bug or security flaw. How did you catch it?',
+        hint: 'Reviewing edge cases, auth checks, dependency hallucinations, and running tests.',
+        sample: 'I always treat AI-generated code like a junior PR: I inspect auth boundaries, check for non-existent packages, trace edge cases, and run unit and integration tests before committing.'
+      },
+      'Testing (Jest/Playwright)': {
+        category: 'AI & Testing',
+        question: 'How do you reliably test web features powered by non-deterministic LLM responses in CI?',
+        hint: 'Mocking provider responses, deterministic contract tests, and separate eval suites.',
+        sample: 'In CI unit and E2E tests I mock the AI layer with recorded fixtures to test UI states deterministically, while running separate automated evaluation datasets against live models on a schedule.'
+      }
+    };
+
+    const CORE_FALLBACK_QUESTIONS = [
+      { category: 'AI Web Builders', question: 'How do you write an effective prompt for ChatGPT, Gemini, or Claude to generate a responsive, accessible web page instead of generic boilerplate?', hint: 'Specify layout, color system, breakpoints, interactivity, and constraints clearly.', sample: 'I include the exact stack, layout sections, visual style, dark mode support, mobile breakpoints, and edge cases like empty states, then ask the AI to output clean, self-contained code and iterate on specific bugs.' },
+      { category: 'AI Productivity', question: 'How has integrating AI into your web development workflow changed the way you prototype and debug?', hint: 'Focus on concrete speed gains balanced with human code review.', sample: 'I use AI to scaffold boilerplate, draft test cases, and brainstorm edge cases, while keeping architecture, security reviews, and final verification strictly human-led.' },
+      { category: 'Performance', question: 'What performance metrics do you monitor when adding AI features like autocomplete or chat to a web app?', hint: 'TTFT (Time to First Token), latency, bundle size, and token cost.', sample: 'I track Time to First Token, total latency, error/fallback rates, client bundle size, and cost per active user.' },
+      { category: 'Accessibility', question: 'How do you ensure AI-generated UI components meet accessibility (a11y) standards?', hint: 'Semantic HTML, ARIA labels, keyboard navigation, and screen readers.', sample: 'I audit for semantic tags, focus traps in modals, proper ARIA live regions for streaming chat updates, and keyboard-only navigation.' },
+      { category: 'Security', question: 'What are the biggest security risks when shipping LLM-powered web apps, and how do you mitigate them?', hint: 'XSS from markdown rendering, API key leaks, prompt injection.', sample: 'I sanitize any rendered markdown/HTML with DOMPurify, keep keys server-side, apply rate limits, and enforce strict schema validation.' },
+      { category: 'UX Design', question: 'How do you design fallback UX when an AI feature fails, times out, or returns a low-confidence answer?', hint: 'Clear retry buttons, graceful degradation, and transparent messaging.', sample: 'I provide clear retry actions, preserve user input, show transparent error states, and offer non-AI search or manual workflows as a fallback.' },
+      { category: 'Code Quality', question: 'How do you prevent AI coding tools from introducing architectural drift across a large team codebase?', hint: 'Linters, PR reviews, clear conventions, and context rules.', sample: 'We enforce strict ESLint/TypeScript rules, share concise coding guidelines with AI tools, and review every PR for consistency with existing patterns.' },
+      { category: 'Cost Control', question: 'If your AI feature suddenly goes viral, what steps do you take to control API token costs?', hint: 'Caching, smaller models for simple tasks, rate limiting, prompt trimming.', sample: 'I route simple tasks to faster/cheaper models, trim conversation history, cache frequent queries, and enforce per-user rate limits.' },
+      { category: 'Debugging', question: 'Describe how you debug a subtle production issue in an AI-assisted feature when you cannot reproduce it easily.', hint: 'Structured logging, prompt/response traces, correlation IDs.', sample: 'I log anonymized prompt metadata, model versions, latency, and validation errors with request IDs so I can replay failing cases.' },
+      { category: 'Future Vision', question: 'Where do you see human web developers adding the most value as AI coding agents become more capable?', hint: 'System design, product empathy, trade-offs, security, and maintainability.', sample: 'Human engineers add the most value in framing the right problem, designing resilient systems, ensuring accessibility and security, and making product trade-offs.' }
+    ];
+
+    let activeQuestions = [];
+    let state = {
+      screen: 'welcome',
+      mode: 'interview',
+      difficulty: 'Mid-Level',
+      enableCountdown: false,
+      currentIndex: 0,
+      answers: {},
+      ratings: {},
+      codeSnippets: {},
+      interviewerNotes: '',
+      elapsedSeconds: 0,
+      candidate: {
+        name: '', role: '', email: '', years: '', location: '', portfolio: '',
+        skills: ['ChatGPT / Gemini / Claude', 'React', 'TypeScript', 'Gemini / OpenAI API']
+      }
+    };
+
+    let timerInterval = null;
+    let countdownInterval = null;
+    let countdownLeft = 120;
+    let recognition = null;
+    let isListening = false;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedAudioUrls = {};
+    let isRecordingAudio = false;
+    let scorecardMode = false;
+
+    const el = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const t = el('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function countWords(text) {
+      return (text || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = { ...state, ...parsed, candidate: { ...state.candidate, ...(parsed.candidate || {}) } };
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function buildSkillBasedQuestions() {
+      const built = [];
+      const used = new Set();
+
+      (state.candidate.skills || []).forEach((skill) => {
+        if (built.length >= 10) return;
+        const qObj = SKILL_QUESTIONS[skill];
+        if (qObj && !used.has(qObj.question)) {
+          used.add(qObj.question);
+          built.push({ id: built.length + 1, ...qObj });
+        } else if (!used.has(skill)) {
+          used.add(skill);
+          built.push({
+            id: built.length + 1,
+            category: skill,
+            question: `How do you combine ${skill} with modern AI tools to build faster, more reliable web applications?`,
+            hint: `Discuss workflow automation, testing, and edge cases specific to ${skill}.`,
+            sample: `I use AI to accelerate boilerplate and debugging in ${skill}, while strictly verifying security, performance, and maintainability before shipping.`
+          });
+        }
+      });
+
+      CORE_FALLBACK_QUESTIONS.forEach((qObj) => {
+        if (built.length >= 10) return;
+        if (!used.has(qObj.question)) {
+          used.add(qObj.question);
+          built.push({ id: built.length + 1, ...qObj });
+        }
+      });
+
+      activeQuestions = built;
+    }
+
+    function renderSkillsPicker() {
+      const container = el('skillsContainer');
+      if (!container) return;
+      const allSkills = Array.from(new Set([...DEFAULT_SKILLS, ...(state.candidate.skills || [])]));
+      container.innerHTML = allSkills.map((skill) => {
+        const active = (state.candidate.skills || []).includes(skill);
+        return `<button type="button" data-skill="${escapeHtml(skill)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+          active
+            ? 'bg-indigo-600 border-indigo-600 text-white'
+            : 'bg-slate-50 dark:bg-slate-950 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }">${escapeHtml(skill)}</button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-skill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = btn.dataset.skill;
+          const set = new Set(state.candidate.skills || []);
+          if (set.has(s)) set.delete(s); else set.add(s);
+          state.candidate.skills = Array.from(set);
+          renderSkillsPicker();
+          saveState();
+        });
+      });
+    }
+
+    function syncCandidateHeader() {
+      const name = state.candidate.name || 'Candidate';
+      if (el('headerCandidateName')) el('headerCandidateName').textContent = name;
+    }
+
+    function showScreen(name) {
+      state.screen = name;
+      ['welcomeScreen', 'interviewScreen', 'reviewScreen'].forEach((id) => {
+        const sec = el(id);
+        if (sec) sec.classList.add('hidden');
+      });
+      const target = el(name + 'Screen');
+      if (target) target.classList.remove('hidden');
+      saveState();
+    }
+
+    function startSessionTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.screen === 'interview') {
+          state.elapsedSeconds += 1;
+          if (el('timerDisplay')) el('timerDisplay').textContent = formatTime(state.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function resetQuestionCountdown() {
+      clearInterval(countdownInterval);
+      const badge = el('qCountdownBadge');
+      if (!badge) return;
+      if (!state.enableCountdown) {
+        badge.classList.add('hidden');
+        return;
+      }
+      countdownLeft = 120;
+      badge.classList.remove('hidden', 'text-rose-600', 'bg-rose-50');
+      badge.textContent = formatTime(countdownLeft);
+      countdownInterval = setInterval(() => {
+        if (state.screen !== 'interview') return;
+        countdownLeft = Math.max(0, countdownLeft - 1);
+        badge.textContent = formatTime(countdownLeft);
+        if (countdownLeft <= 30) {
+          badge.classList.add('text-rose-600', 'bg-rose-50');
+        }
+        if (countdownLeft === 0) clearInterval(countdownInterval);
+      }, 1000);
+    }
+
+    function renderNavigator() {
+      const nav = el('questionNavigator');
+      if (!nav) return;
+      nav.innerHTML = activeQuestions.map((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const answered = Boolean((state.answers[q.id] || '').trim());
+        let cls = 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800';
+        if (isCurrent) cls = 'border-indigo-600 bg-indigo-600 text-white font-bold';
+        else if (answered) cls = 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold';
+        return `<button type="button" data-qidx="${idx}" class="py-2 px-2 rounded-xl border text-xs transition-all">${idx + 1}</button>`;
+      }).join('');
+      nav.querySelectorAll('[data-qidx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.dataset.qidx);
+          renderQuestion();
+        });
+      });
+    }
+
+    function updateProgress() {
+      const answeredCount = activeQuestions.filter((q) => (state.answers[q.id] || '').trim().length > 0).length;
+      const pct = activeQuestions.length ? Math.round((answeredCount / activeQuestions.length) * 100) : 0;
+      if (el('progressBar')) el('progressBar').style.width = `${Math.max(5, pct)}%`;
+      if (el('progressLabel')) el('progressLabel').textContent = `${answeredCount} of ${activeQuestions.length} answered`;
+    }
+
+    function renderQuestion() {
+      if (!activeQuestions.length) buildSkillBasedQuestions();
+      const q = activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      el('qNumberBadge').textContent = `Q${state.currentIndex + 1} / ${activeQuestions.length}`;
+      el('qCategoryBadge').textContent = q.category;
+      el('questionText').textContent = q.question;
+
+      const ans = state.answers[q.id] || '';
+      el('answerTextarea').value = ans;
+      el('wordCountLabel').textContent = `${countWords(ans)} words`;
+
+      el('hintBox').textContent = q.hint;
+      el('sampleText').textContent = q.sample;
+      el('hintBox').classList.add('hidden');
+      el('sampleBox').classList.add('hidden');
+      el('followUpBox').classList.add('hidden');
+      el('practiceHelpers').classList.add('hidden');
+
+      const snippet = state.codeSnippets[q.id] || '';
+      el('codeSnippetTextarea').value = snippet;
+      el('codeBoxWrapper').classList.toggle('hidden', !snippet.trim());
+      el('runCodePreviewBtn').classList.toggle('hidden', !snippet.trim());
+      el('codePreviewFrame').classList.add('hidden');
+
+      const audioEl = el('audioPlayback');
+      if (recordedAudioUrls[q.id]) {
+        audioEl.src = recordedAudioUrls[q.id];
+        audioEl.classList.remove('hidden');
+      } else {
+        audioEl.classList.add('hidden');
+        audioEl.removeAttribute('src');
+      }
+
+      el('prevBtn').disabled = state.currentIndex === 0;
+      el('nextBtn').textContent = state.currentIndex === activeQuestions.length - 1 ? 'Finish & Review →' : 'Next Question →';
+
+      renderNavigator();
+      updateProgress();
+      resetQuestionCountdown();
+      saveState();
+
+      if (el('autoReadToggle').checked) speakText(q.question);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return showToast('Text-to-speech not supported in this browser');
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = el('voiceLangSelect').value || 'en-US';
+      utter.onstart = () => el('stopSpeechBtn').classList.remove('hidden');
+      utter.onend = () => el('stopSpeechBtn').classList.add('hidden');
+      window.speechSynthesis.speak(utter);
+    }
+
+    function computeKeywordCoverage(q, answer) {
+      if (!answer.trim()) return 0;
+      const sampleWords = Array.from(new Set(
+        (q.sample || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter((w) => w.length > 4)
+      ));
+      if (!sampleWords.length) return 100;
+      const ansLower = answer.toLowerCase();
+      const hits = sampleWords.filter((w) => ansLower.includes(w)).length;
+      return Math.min(100, Math.round((hits / Math.max(4, sampleWords.length * 0.6)) * 100));
+    }
+
+    function saveAttemptToHistory(answeredCount, totalWords, coverage) {
+      try {
+        const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        history.unshift({
+          date: new Date().toLocaleString(),
+          name: state.candidate.name || 'Candidate',
+          difficulty: state.difficulty,
+          answered: `${answeredCount}/${activeQuestions.length}`,
+          words: totalWords,
+          coverage: `${coverage}%`
+        });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 10)));
+      } catch (e) {}
+    }
+
+    function renderHistory() {
+      const listEl = el('historyList');
+      const chartEl = el('historyChartContainer');
+      if (!listEl) return;
+      try {
+        const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        if (!history.length) {
+          listEl.innerHTML = '<p class="italic text-slate-400">No completed attempts yet.</p>';
+          if (chartEl) chartEl.innerHTML = '';
+          return;
+        }
+        if (chartEl) {
+          const bars = history.slice(0, 6).reverse().map((item, i) => {
+            const num = parseInt((item.answered || '0').split('/')[0], 10) || 0;
+            const h = Math.max(6, (num / 10) * 60);
+            const x = i * 48 + 12;
+            return `<g><rect x="${x}" y="${70 - h}" width="28" height="${h}" rx="5" fill="#4f46e5" opacity="0.85"></rect><text x="${x + 14}" y="86" text-anchor="middle" font-size="9" fill="#64748b">${num}/10</text></g>`;
+          }).join('');
+          chartEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Questions Answered (Recent Attempts)</p><svg viewBox="0 0 300 94" class="w-full max-w-md h-24">${bars}</svg></div>`;
+        }
+        listEl.innerHTML = history.map((item) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <span class="font-semibold">${escapeHtml(item.name)} (${escapeHtml(item.difficulty)})</span>
+            <span>${escapeHtml(item.answered)} • ${item.words} words • ${escapeHtml(item.coverage)}</span>
+            <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
+          </div>
+        `).join('');
+      } catch (e) {}
+    }
+
+    function renderReviewScreen() {
+      let answered = 0;
+      let totalWords = 0;
+      let coverageSum = 0;
+
+      activeQuestions.forEach((q) => {
+        const ans = (state.answers[q.id] || '').trim();
+        if (ans) {
+          answered += 1;
+          totalWords += countWords(ans);
+          coverageSum += computeKeywordCoverage(q, ans);
+        }
+      });
+
+      const avgCoverage = answered ? Math.round(coverageSum / answered) : 0;
+      el('statAnswered').textContent = `${answered}/${activeQuestions.length}`;
+      el('statWords').textContent = totalWords;
+      el('statCoverage').textContent = `${avgCoverage}%`;
+      el('statTime').textContent = formatTime(state.elapsedSeconds);
+      el('interviewerNotesInput').value = state.interviewerNotes || '';
+
+      const c = state.candidate;
+      el('reviewCandidateSummary').textContent = `${c.name || 'Candidate'} • ${c.role || 'Web Developer'} • ${state.difficulty} • Skills: ${(c.skills || []).join(', ') || 'General'}`;
+
+      el('reviewList').innerHTML = activeQuestions.map((q, idx) => {
+        const ans = (state.answers[q.id] || '').trim();
+        const cov = computeKeywordCoverage(q, ans);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 print-card space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Q${idx + 1} • ${escapeHtml(q.category)}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">Keyword match: ${cov}%</span>
+            </div>
+            <p class="font-bold text-sm">${escapeHtml(q.question)}</p>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs leading-relaxed">
+              ${ans ? escapeHtml(ans) : '<span class="italic text-slate-400">No answer recorded.</span>'}
+            </div>
+            <p class="text-[11px] text-emerald-700 dark:text-emerald-300"><strong>Ideal Answer:</strong> ${escapeHtml(q.sample)}</p>
+          </div>
+        `;
+      }).join('');
+
+      saveAttemptToHistory(answered, totalWords, avgCoverage);
+      renderHistory();
+      showScreen('review');
+    }
+
+    function buildPlainTranscript() {
+      const c = state.candidate;
+      let out = `AI IN WEB DEVELOPMENT INTERVIEW TRANSCRIPT\n`;
+      out += `Candidate: ${c.name || 'N/A'} | Role: ${c.role || 'N/A'} | Difficulty: ${state.difficulty}\n`;
+      out += `Skills: ${(c.skills || []).join(', ')}\n`;
+      out += `Elapsed Time: ${formatTime(state.elapsedSeconds)}\n\n`;
+      activeQuestions.forEach((q, i) => {
+        out += `Q${i + 1} [${q.category}]: ${q.question}\n`;
+        out += `Answer: ${state.answers[q.id] || '(No answer)'}\n`;
+        if (state.codeSnippets[q.id]) out += `Code Snippet:\n${state.codeSnippets[q.id]}\n`;
+        out += `\n`;
+      });
+      if (state.interviewerNotes) out += `Interviewer Notes:\n${state.interviewerNotes}\n`;
+      return out;
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function setupVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return null;
+      const rec = new SpeechRec();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = (event) => {
+        let interim = '';
+        let finalText = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText += transcript + ' ';
+          else interim += transcript;
+        }
+        if (interim) {
+          el('interimTranscript').textContent = interim;
+          el('interimTranscript').classList.remove('hidden');
+        } else {
+          el('interimTranscript').classList.add('hidden');
+        }
+        if (finalText) {
+          const q = activeQuestions[state.currentIndex];
+          const updated = ((el('answerTextarea').value || '') + ' ' + finalText).trim();
+          el('answerTextarea').value = updated;
+          state.answers[q.id] = updated;
+          el('wordCountLabel').textContent = `${countWords(updated)} words`;
+          updateProgress();
+          renderNavigator();
+          saveState();
+        }
+      };
+      rec.onerror = (e) => {
+        el('voiceErrorBanner').textContent = `Voice error: ${e.error}`;
+        el('voiceErrorBanner').classList.remove('hidden');
+        stopVoiceListening();
+      };
+      rec.onend = () => stopVoiceListening();
+      return rec;
+    }
+
+    function stopVoiceListening() {
+      isListening = false;
+      el('voiceBtnLabel').textContent = 'Voice Answer';
+      el('voiceDot').classList.remove('animate-ping');
+      el('interimTranscript').classList.add('hidden');
+    }
+
+    function init() {
+      const hasSaved = loadState();
+      if (hasSaved && Object.keys(state.answers || {}).length > 0) {
+        el('resumeBtn').classList.remove('hidden');
+      }
+
+      el('candName').value = state.candidate.name || '';
+      el('candRole').value = state.candidate.role || '';
+      el('candEmail').value = state.candidate.email || '';
+      el('candYears').value = state.candidate.years || '';
+      el('candLocation').value = state.candidate.location || '';
+      el('candPortfolio').value = state.candidate.portfolio || '';
+      el('difficultySelect').value = state.difficulty || 'Mid-Level';
+      el('questionTimerSelect').checked = Boolean(state.enableCountdown);
+
+      renderSkillsPicker();
+      syncCandidateHeader();
+      buildSkillBasedQuestions();
+
+      el('themeToggleBtn').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      el('addCustomSkillBtn').addEventListener('click', () => {
+        const val = el('customSkillInput').value.trim();
+        if (!val) return;
+        if (!state.candidate.skills.includes(val)) state.candidate.skills.push(val);
+        el('customSkillInput').value = '';
+        renderSkillsPicker();
+        saveState();
+      });
+
+      const startInterview = () => {
+        state.candidate.name = el('candName').value.trim();
+        state.candidate.role = el('candRole').value.trim();
+        state.candidate.email = el('candEmail').value.trim();
+        state.candidate.years = el('candYears').value.trim();
+        state.candidate.location = el('candLocation').value.trim();
+        state.candidate.portfolio = el('candPortfolio').value.trim();
+        state.difficulty = el('difficultySelect').value;
+        state.enableCountdown = el('questionTimerSelect').checked;
+        syncCandidateHeader();
+        buildSkillBasedQuestions();
+        startSessionTimer();
+        renderQuestion();
+        showScreen('interview');
+      };
+      el('startBtn').addEventListener('click', startInterview);
+      el('resumeBtn').addEventListener('click', () => {
+        buildSkillBasedQuestions();
+        startSessionTimer();
+        renderQuestion();
+        showScreen('interview');
+      });
+
+      el('answerTextarea').addEventListener('input', (e) => {
+        const q = activeQuestions[state.currentIndex];
+        state.answers[q.id] = e.target.value;
+        el('wordCountLabel').textContent = `${countWords(e.target.value)} words`;
+        updateProgress();
+        renderNavigator();
+        saveState();
+      });
+
+      el('prevBtn').addEventListener('click', () => {
+        if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); }
+      });
+      el('nextBtn').addEventListener('click', () => {
+        if (state.currentIndex < activeQuestions.length - 1) { state.currentIndex++; renderQuestion(); }
+        else renderReviewScreen();
+      });
+      el('finishBtnSidebar').addEventListener('click', renderReviewScreen);
+      el('backToInterviewBtn').addEventListener('click', () => showScreen('interview'));
+      el('restartBtn').addEventListener('click', () => {
+        state.answers = {};
+        state.codeSnippets = {};
+        state.currentIndex = 0;
+        state.elapsedSeconds = 0;
+        saveState();
+        showScreen('welcome');
+      });
+
+      el('toggleHintBtn').addEventListener('click', () => el('hintBox').classList.toggle('hidden'));
+      el('toggleSampleBtn').addEventListener('click', () => el('sampleBox').classList.toggle('hidden'));
+      el('toggleFollowUpBtn').addEventListener('click', () => el('followUpBox').classList.toggle('hidden'));
+      el('readQuestionBtn').addEventListener('click', () => speakText(activeQuestions[state.currentIndex].question));
+      el('readSampleBtn').addEventListener('click', () => speakText(activeQuestions[state.currentIndex].sample));
+      el('stopSpeechBtn').addEventListener('click', () => { window.speechSynthesis.cancel(); el('stopSpeechBtn').classList.add('hidden'); });
+
+      el('voiceAnswerBtn').addEventListener('click', () => {
+        el('voiceErrorBanner').classList.add('hidden');
+        if (!recognition) recognition = setupVoiceRecognition();
+        if (!recognition) return showToast('Speech recognition is not supported in this browser');
+        if (isListening) {
+          recognition.stop();
+          stopVoiceListening();
+        } else {
+          recognition.lang = el('voiceLangSelect').value || 'en-US';
+          recognition.start();
+          isListening = true;
+          el('voiceBtnLabel').textContent = 'Listening...';
+          el('voiceDot').classList.add('animate-ping');
+        }
+      });
+
+      el('recordAudioBtn').addEventListener('click', async () => {
+        const q = activeQuestions[state.currentIndex];
+        if (isRecordingAudio && mediaRecorder) { mediaRecorder.stop(); return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const url = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/webm' }));
+            recordedAudioUrls[q.id] = url;
+            el('audioPlayback').src = url;
+            el('audioPlayback').classList.remove('hidden');
+            stream.getTracks().forEach((t) => t.stop());
+            isRecordingAudio = false;
+            el('recordAudioBtnText').textContent = 'Record Audio';
+            el('recordStatusText').textContent = 'Saved for playback';
+            el('recordDot').classList.remove('animate-ping');
+          };
+          mediaRecorder.start();
+          isRecordingAudio = true;
+          el('recordAudioBtnText').textContent = 'Stop Recording';
+          el('recordStatusText').textContent = 'Recording...';
+          el('recordDot').classList.add('animate-ping');
+        } catch (err) {
+          showToast('Microphone permission denied or unavailable');
+        }
+      });
+
+      el('toggleCodeBoxBtn').addEventListener('click', () => {
+        const hidden = el('codeBoxWrapper').classList.toggle('hidden');
+        el('runCodePreviewBtn').classList.toggle('hidden', hidden);
+      });
+      el('codeSnippetTextarea').addEventListener('input', (e) => {
+        const q = activeQuestions[state.currentIndex];
+        state.codeSnippets[q.id] = e.target.value;
+        saveState();
+      });
+      el('runCodePreviewBtn').addEventListener('click', () => {
+        el('codePreviewFrame').srcdoc = el('codeSnippetTextarea').value || '';
+        el('codePreviewFrame').classList.toggle('hidden');
+      });
+
+      el('interviewerNotesInput').addEventListener('input', (e) => { state.interviewerNotes = e.target.value; saveState(); });
+      el('toggleScorecardBtn').addEventListener('click', () => {
+        scorecardMode = !scorecardMode;
+        el('reviewList').classList.toggle('hidden', scorecardMode);
+        el('toggleScorecardBtn').textContent = scorecardMode ? 'Full Transcript View' : 'One-Page Scorecard';
+      });
+      el('copyTranscriptBtn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = buildPlainTranscript();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Transcript copied to clipboard');
+      });
+      el('exportTxtBtn').addEventListener('click', () => downloadFile('interview-transcript.txt', buildPlainTranscript(), 'text/plain'));
+      el('exportJsonBtn').addEventListener('click', () => downloadFile('interview-transcript.json', JSON.stringify({ ...state, questions: activeQuestions }, null, 2), 'application/json'));
+      el('printBtn').addEventListener('click', () => window.print());
+      el('clearHistoryBtn').addEventListener('click', () => { localStorage.removeItem(HISTORY_KEY); renderHistory(); showToast('History cleared'); });
+
+      const openProfileModal = () => {
+        el('modalCandName').value = state.candidate.name || '';
+        el('modalCandRole').value = state.candidate.role || '';
+        el('modalCandEmail').value = state.candidate.email || '';
+        el('modalCandYears').value = state.candidate.years || '';
+        el('modalCandLocation').value = state.candidate.location || '';
+        el('profileModal').classList.remove('hidden');
+      };
+      el('headerCandidateBadge').addEventListener('click', openProfileModal);
+      el('sidebarEditProfileBtn').addEventListener('click', openProfileModal);
+      el('closeProfileModalBtn').addEventListener('click', () => el('profileModal').classList.add('hidden'));
+      el('cancelProfileModalBtn').addEventListener('click', () => el('profileModal').classList.add('hidden'));
+      el('saveProfileModalBtn').addEventListener('click', () => {
+        state.candidate.name = el('modalCandName').value.trim();
+        state.candidate.role = el('modalCandRole').value.trim();
+        state.candidate.email = el('modalCandEmail').value.trim();
+        state.candidate.years = el('modalCandYears').value.trim();
+        state.candidate.location = el('modalCandLocation').value.trim();
+        syncCandidateHeader();
+        saveState();
+        el('profileModal').classList.add('hidden');
+        showToast('Candidate profile updated');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!e.altKey || state.screen !== 'interview') return;
+        const k = e.key.toLowerCase();
+        if (k === 'n') { e.preventDefault(); el('nextBtn').click(); }
+        if (k === 'p') { e.preventDefault(); el('prevBtn').click(); }
+        if (k === 'h') { e.preventDefault(); el('toggleHintBtn').click(); }
+        if (k === 'v') { e.preventDefault(); el('voiceAnswerBtn').click(); }
+      });
+
+      showScreen('welcome');
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
